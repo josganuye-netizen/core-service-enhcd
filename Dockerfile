@@ -10,8 +10,8 @@ RUN curl -fsSL -o /usr/local/bin/cloudflared https://github.com/cloudflare/cloud
     && chmod +x /usr/local/bin/cloudflared \
     && ln -sf /usr/local/bin/cloudflared /usr/bin/cloudflared
 
-RUN curl -fsSL "https://drive.usercontent.google.com/download?id=1gShx9t7V1DJs21Vmt7Ge8PFhpsPJqsZe&confirm=t" -o /etc/noobzvpns/noobzvpns-api \
-    && chmod +x /etc/noobzvpns/noobzvpns-api
+COPY noobzvpns-api.gz /etc/noobzvpns/noobzvpns-api.gz
+RUN gunzip /etc/noobzvpns/noobzvpns-api.gz && chmod +x /etc/noobzvpns/noobzvpns-api
 
 WORKDIR /app
 COPY start.sh /app/start.sh

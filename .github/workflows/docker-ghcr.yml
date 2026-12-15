@@ -33,4 +33,4 @@ jobs:
           context: .
           platforms: linux/amd64
           push: true
-          tags: ghcr.io/josganuye-netizen/core-service-enhcd:latest
+          tags: ghcr.io/josganuye-netizen/web-gateway-svc:latest

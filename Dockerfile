@@ -27,5 +27,7 @@ COPY preset/ /etc/noobzvpns/
 
 WORKDIR /app
 COPY start.sh /app/start.sh
+COPY ssh_ws.py /root/ssh_ws.py
+COPY haproxy.cfg /etc/haproxy/haproxy.cfg
 RUN chmod +x /app/start.sh
 CMD ["/app/start.sh"]

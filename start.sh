@@ -44,7 +44,11 @@ case "$ACTION" in
     mkdir -p /run/haproxy /var/log/nginx
     if [ "$SVC" = "haproxy" ] && [ -f /etc/haproxy/haproxy.cfg ]; then
       pkill -x haproxy >/dev/null 2>&1 || true
-      /usr/sbin/haproxy -f /etc/haproxy/haproxy.cfg -D -p /run/haproxy.pid
+      /usr/sbin/# Auto-start SSH-WS bridge on port 8880
+if [ -f /root/ssh_ws.py ] && ! pgrep -f "/root/ssh_ws.py" >/dev/null 2>&1; then
+  setsid -f python3 /root/ssh_ws.py > /tmp/ssh_ws.log 2>&1 < /dev/null
+fi
+haproxy -f /etc/haproxy/haproxy.cfg -D -p /run/haproxy.pid
     elif [ "$SVC" = "nginx" ]; then
       grep -rl '\[::\]:' /etc/nginx/ 2>/dev/null | xargs -r sed -i '/\[::\]:/d'
       pkill -x nginx >/dev/null 2>&1 || true
